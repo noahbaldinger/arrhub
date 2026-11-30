@@ -1,0 +1,58 @@
+# Add these to your existing docker-compose.yaml.
+# Set group_add on arrhub-docker to the gid of /var/run/docker.sock on your host: stat -c %g /var/run/docker.sock
+#
+# This uses the published image. To run straight from a clone instead (./arrhub next to this file), use
+#   image: python:3.13-alpine   and mount   ./arrhub:/app:ro   (and ./arrhub/dockerproxy.py:/app/dockerproxy.py:ro
+#   for arrhub-docker), with the same commands as below.
+
+networks:
+  # private link between arrhub and its docker socket proxy; nothing else can reach the proxy
+  arrhub-docker:
+    internal: true
+
+services:
+  # --- Management console: one UI for the whole stack (source + docs in ./arrhub) ---
+  arrhub:
+    image: ghcr.io/noahbaldinger/arrhub:latest
+    container_name: arrhub
+    command: ["python", "-u", "/app/server.py"]
+    user: "1000:10"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - TZ=Etc/UTC
+    volumes:
+      - ./config/arrhub:/config:ro
+      - ./config/arrhub-state:/state   # writable: notification history, self-healing log, traffic history
+      # - ./arrhub/android/dist:/app/android/dist:ro   # optional: offer your own Android app build
+    ports:
+      - "8484:8484"
+    networks:
+      - default
+      - arrhub-docker
+    depends_on:
+      - arrhub-docker
+    restart: unless-stopped
+
+  # Docker API for arrhub, cut down to an allowlist (see arrhub/dockerproxy.py):
+  # list containers, read logs/stats/image metadata, start/stop/restart. No create, exec, delete or file access.
+  arrhub-docker:
+    image: ghcr.io/noahbaldinger/arrhub:latest
+    container_name: arrhub-docker
+    command: ["python", "-u", "/app/dockerproxy.py"]
+    user: "1000:10"
+    group_add:
+      - "121" # gid of /var/run/docker.sock on the host
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - arrhub-docker
+    restart: unless-stopped

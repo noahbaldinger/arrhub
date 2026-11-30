@@ -1,0 +1,3 @@
+# Only for CI and local checks; arrhub itself has no dependencies.
+ruff==0.17.6
+bandit==1.9.4

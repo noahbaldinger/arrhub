@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#202020">
+<meta name="robots" content="noindex">
+<title>arrhub status</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/material-icons.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+
+<div id="login" class="login" hidden>
+  <div class="login-box">
+    <div class="brand"><span class="logo"></span><span>arrhub</span></div>
+    <h1>Guest access</h1>
+    <form id="pw-form" autocomplete="on">
+      <input type="text" name="username" value="arrhub-guest" autocomplete="username" hidden>
+      <label class="field">Guest password
+        <input id="password" type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn block" type="submit">Continue</button>
+    </form>
+    <p id="login-error" class="error-text" role="alert"></p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="appbar">
+    <span class="brand"><span class="logo"></span><span>arrhub</span></span>
+    <div class="chips"></div>
+    <button id="refresh" class="icon-btn" type="button" title="Refresh" aria-label="Refresh"><span class="mi">&#xe5d5;</span></button>
+    <button id="logout" class="icon-btn" type="button" title="Leave" aria-label="Leave"><span class="mi">&#xe9ba;</span></button>
+  </header>
+  <main class="guest-main">
+    <div class="page">
+      <div class="page-head"><h1>Status</h1></div>
+      <div id="gsearch" class="view guest-search"></div>
+      <div id="view" class="view"></div>
+    </div>
+  </main>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="/js/core.js" defer></script>
+<script src="/js/guest.js" defer></script>
+</body>
+</html>

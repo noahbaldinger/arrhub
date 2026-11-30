@@ -1,0 +1,59 @@
+plugins {
+    id "com.android.application"
+}
+
+// Release signing normally happens in build.sh's offline step; ANDROID_KEYSTORE is only for signing inside Gradle.
+def ks = System.getenv("ANDROID_KEYSTORE")
+def run = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+// Your own build settings (build.sh reads them from android/local.env). Empty address: the app asks on first start.
+def appId = System.getenv("ARRHUB_APP_ID") ?: "app.arrhub"
+def defaultUrl = System.getenv("ARRHUB_DEFAULT_URL") ?: ""
+def authHost = System.getenv("ARRHUB_AUTH_HOST") ?: ""  // sign-in server that may open inside the app (e.g. auth.example.com)
+
+android {
+    namespace "app.arrhub"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId appId
+        minSdk 26
+        targetSdk 35
+        versionCode run
+        versionName System.getenv("ARRHUB_VERSION_NAME") ?: "1.0.${run}"
+        buildConfigField "String", "DEFAULT_URL", "\"${defaultUrl}\""
+        buildConfigField "String", "AUTH_HOST", "\"${authHost}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // build.sh signs in a separate offline step; Gradle only signs here if a key is passed in directly
+            signingConfig ks ? signingConfigs.release : null
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation "androidx.browser:browser:1.8.0"   // Custom Tabs for the Authentik sign-in
+    implementation "androidx.core:core:1.13.1"        // FileProvider for installing updates
+}

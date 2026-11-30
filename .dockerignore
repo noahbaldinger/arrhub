@@ -1,0 +1,8 @@
+*
+!server.py
+!dockerproxy.py
+!discover.py
+!passwd.py
+!hub/
+!static/
+**/__pycache__

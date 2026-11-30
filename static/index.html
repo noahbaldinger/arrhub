@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#202020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>arrhub</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/material-icons.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+
+<div id="login" class="login" hidden>
+  <div class="login-box">
+    <div class="brand"><span class="logo"></span><span>arrhub</span></div>
+    <h1>Please sign in</h1>
+    <a id="sso" class="btn primary block" href="/auth/login" hidden><span class="mi">&#xea77;</span>Sign in with Authentik</a>
+    <div id="sso-or" class="or" hidden><span>or use the password</span></div>
+    <form id="pw-form" autocomplete="on">
+      <input type="text" name="username" value="arrhub" autocomplete="username" hidden>
+      <label class="field">Password
+        <input id="password" type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn block" type="submit">Sign In</button>
+    </form>
+    <p id="login-error" class="error-text" role="alert"></p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="appbar">
+    <button id="menu" class="icon-btn" type="button" aria-label="Open menu"><span class="mi">&#xe5d2;</span></button>
+    <a class="brand" href="#overview"><span class="logo"></span><span>arrhub</span></a>
+    <div id="chips" class="chips"></div>
+    <button id="search-btn" class="icon-btn" type="button" title="Quick search (Ctrl+K)" aria-label="Quick search"><span class="mi">&#xe8b6;</span></button>
+    <button id="refresh" class="icon-btn" type="button" title="Refresh" aria-label="Refresh"><span class="mi">&#xe5d5;</span></button>
+    <button id="logout" class="icon-btn" type="button" title="Sign out" aria-label="Sign out"><span class="mi">&#xe9ba;</span></button>
+  </header>
+  <nav id="drawer" class="drawer" aria-label="Sections"></nav>
+  <div id="scrim" class="scrim" hidden></div>
+  <main>
+    <div class="page">
+      <div class="page-head"><h1 id="title"></h1><div id="page-actions" class="toolbar push"></div></div>
+      <div id="view" class="view"></div>
+    </div>
+  </main>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="/js/core.js" defer></script>
+<script src="/js/views.js" defer></script>
+<script src="/js/more.js" defer></script>
+<script src="/js/insights.js" defer></script>
+<script src="/js/main.js" defer></script>
+</body>
+</html>
