@@ -134,6 +134,16 @@ signing step runs offline with the key mounted read-only. It prints the APK's SH
 `android/dist/arrhub.json`, which is how arrhub knows there is an update to offer. Without a signing folder you get a
 debug-signed `arrhub-debug.apk`. CI compiles the app on every push, but does not sign it.
 
+## iPhone and iPad
+
+There is no iOS app, and none is planned. Apple only lets apps onto an iPhone through its paid developer program
+($99 a year), builds need a Mac with Xcode, and a free Apple ID sideload stops working after 7 days. That is not worth it
+for a wrapper around a web page.
+
+Use the web app instead: open arrhub in Safari and tap **Share → Add to Home Screen**. It runs full-screen with its
+own icon, the bottom bar and a 30-day session, and passkeys work for the Authentik sign-in. If you want a native app
+anyway, fork the repo and build it; the server side (`/auth/app` hand-off, `arrhub-app://` links) is already there.
+
 ## Settings
 
 Everything below is optional and goes into `config/arrhub/config.json` (comments are only for this README; JSON has none).
